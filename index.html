@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#111013" />
+  <title>Untuk Kamu — Maaf Ya</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Subtle Analog Grain & Tap Animation Layer -->
+  <div class="film-grain" aria-hidden="true"></div>
+  <canvas id="touchCanvas" aria-hidden="true"></canvas>
+
+  <!-- Minimal Top Progress Thread -->
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Top Editorial Header -->
+  <header class="topbar">
+    <div class="step-counter" id="stepCounter">01 / 05</div>
+    <button class="audio-pill" id="audioPill" type="button" data-sound-handled="true" aria-label="Nyalakan atau matikan musik">
+      <span class="eq-bars" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </span>
+      <span id="audioPillText">untuk kamu · felt piano</span>
+    </button>
+  </header>
+
+  <!-- Main Interactive Stage -->
+  <main class="stage">
+
+    <!-- SCENE 1: SEALED LINEN ENVELOPE -->
+    <section class="scene" id="scene-envelope" aria-label="Sampul Surat">
+      <div class="cover-wrap">
+        <div class="cover-intro">
+          <div class="eyebrow" id="coverEyebrow"></div>
+          <h1 class="serif-title serif-italic" id="coverTitle"></h1>
+          <p class="subtitle" id="coverSub"></p>
+        </div>
+
+        <div class="envelope-shell">
+          <div class="envelope" id="envelopeEl">
+            <div class="envelope-letter-peek">
+              <span id="peekText"></span>
+            </div>
+            <div class="envelope-pocket"></div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-to" id="envelopeTo"></div>
+
+            <button class="wax-seal" id="openSealBtn" type="button" data-sound-handled="true" aria-label="Buka amplop surat">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 20.5s-7-4.35-7-9.65A4.1 4.1 0 0 1 9.1 6.7c1.38 0 2.4.72 2.9 1.65.5-.93 1.52-1.65 2.9-1.65A4.1 4.1 0 0 1 19 10.85c0 5.3-7 9.65-7 9.65z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="cover-hints">
+          <span class="seal-hint" id="sealHint"></span>
+          <span class="sound-hint">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            </svg>
+            <span id="soundHintText"></span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: HONEST LETTER -->
+    <section class="scene" id="scene-letter" aria-label="Isi Surat Permintaan Maaf">
+      <article class="letter-paper">
+        <div class="letter-meta">
+          <span class="letter-to" id="letterTo"></span>
+          <span class="letter-date" id="letterDate"></span>
+        </div>
+
+        <h2 class="letter-heading serif-italic" id="letterHeading"></h2>
+        <div class="letter-body" id="letterBody"></div>
+        <div class="letter-footnote" id="letterFootnote"></div>
+
+        <div class="btn-row">
+          <button class="btn btn-paper-ghost" type="button" data-go="0" data-sound-handled="true">Kembali</button>
+          <button class="btn btn-paper-primary" type="button" data-go="2" data-sound-handled="true">
+            <span>Lanjut baca</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- SCENE 3: INTERACTIVE POLAROIDS -->
+    <section class="scene" id="scene-polaroids" aria-label="Foto Kenangan">
+      <div class="section-header">
+        <div class="eyebrow">DUA POTRET</div>
+        <h2 class="serif-title serif-italic" id="polaroidTitle"></h2>
+        <p class="subtitle" id="polaroidSub"></p>
+      </div>
+
+      <div class="polaroid-stack" id="polaroidStack"></div>
+      <div class="polaroid-status" id="polaroidStatus"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-ghost" type="button" data-go="1" data-sound-handled="true">Kembali</button>
+        <button class="btn btn-primary" type="button" data-go="3" data-sound-handled="true">
+          <span>Lanjut</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 4: PROMISES TO HOLD -->
+    <section class="scene" id="scene-promises" aria-label="Janji Kecil">
+      <div class="section-header">
+        <div class="eyebrow">BUKAN CUMA KATA</div>
+        <h2 class="serif-title serif-italic" id="promisesTitle"></h2>
+        <p class="subtitle" id="promisesSub"></p>
+      </div>
+
+      <div class="promises-list" id="promisesList"></div>
+      <div class="promises-footer-note" id="promisesFooterNote"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-ghost" type="button" data-go="2" data-sound-handled="true">Kembali</button>
+        <button class="btn btn-primary" type="button" data-go="4" data-sound-handled="true">
+          <span>Halaman terakhir</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCENE 5: CLOSING & FINALE -->
+    <section class="scene" id="scene-forgive" aria-label="Penutup">
+      <div class="duet-medallion" aria-hidden="true">
+        <div class="duet-thumb"><img id="duetImg1" src="" alt="" /></div>
+        <div class="duet-thumb"><img id="duetImg2" src="" alt="" /></div>
+      </div>
+
+      <div class="forgive-card" id="forgiveCard">
+        <div class="eyebrow">PELAN-PELAN AJA</div>
+        <h2 class="serif-title serif-italic" id="forgiveTitle"></h2>
+        <p class="forgive-body" id="forgiveBody"></p>
+
+        <div class="choice-actions">
+          <button class="btn btn-primary btn-full" id="btnForgive" type="button" data-sound-handled="true"></button>
+          <button class="btn btn-ghost btn-full" id="btnStillMad" type="button" data-sound-handled="true"></button>
+        </div>
+
+        <div class="empathetic-reply" id="empatheticReply" role="status" aria-live="polite"></div>
+
+        <div style="margin-top: 18px;">
+          <button class="btn btn-ghost" type="button" data-go="3" data-sound-handled="true" style="padding: 8px 16px; font-size: 0.78rem;">
+            Kembali ke janji
+          </button>
+        </div>
+      </div>
+
+      <!-- Finale Card (Shown after she forgives) -->
+      <article class="finale-card" id="finaleCard">
+        <div class="eyebrow" id="finaleEyebrow"></div>
+        <h2 class="serif-title serif-italic" id="finaleTitle"></h2>
+        <p class="finale-text" id="finaleBody"></p>
+
+        <div class="finale-sign">
+          <div class="finale-sign-prefix" id="finaleSignPrefix"></div>
+          <div class="finale-sign-name" id="finaleSignName"></div>
+        </div>
+
+        <div class="finale-actions">
+          <a class="btn btn-wa btn-full" id="btnWhatsapp" href="#" target="_blank" rel="noopener noreferrer" data-sound-handled="true">
+            Kirim pesan ke aku
+          </a>
+          <button class="btn btn-paper-ghost btn-full" id="btnReplay" type="button" data-sound-handled="true">
+            Baca lagi dari awal
+          </button>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
