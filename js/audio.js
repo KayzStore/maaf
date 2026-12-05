@@ -288,7 +288,7 @@ class SoundEngine {
 
   // 4. Paragraph soft highlight tap
   playParagraphWhisper(idx = 0) {
-    const notes = [440.0, 523.25, 659.25]; // A4, C5, E5
+    const notes = [440.0, 523.25, 659.25, 783.99]; // A4, C5, E5, G5
     this.playTone({
       freq: notes[idx % notes.length],
       duration: 1.25,

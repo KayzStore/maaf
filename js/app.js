@@ -29,7 +29,7 @@
   // 1. HYDRATE CONTENT FROM config.js
   // ==========================================================
   function hydrateContent() {
-    document.title = `Untuk ${cfg.untuk} — Maaf Ya`;
+    document.title = `Untuk ${cfg.untuk} — Dari ${cfg.dari}`;
     audioPillText.textContent = cfg.audioLabel;
 
     // Scene 1
