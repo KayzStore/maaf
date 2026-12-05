@@ -520,8 +520,15 @@ body {
   transform: translateY(0);
 }
 .scene.is-active .letter-para:nth-child(1) { transition-delay: 0.12s; }
-.scene.is-active .letter-para:nth-child(2) { transition-delay: 0.36s; }
-.scene.is-active .letter-para:nth-child(3) { transition-delay: 0.6s; }
+.scene.is-active .letter-para:nth-child(2) { transition-delay: 0.32s; }
+.scene.is-active .letter-para:nth-child(3) { transition-delay: 0.52s; }
+.scene.is-active .letter-para:nth-child(4) { transition-delay: 0.72s; }
+.scene.is-active .letter-para:nth-child(5) { transition-delay: 0.92s; }
+
+.letter-para:last-child {
+  color: #261f1e;
+  font-weight: 500;
+}
 
 .letter-para.is-focused {
   background-color: rgba(207, 169, 118, 0.18);
